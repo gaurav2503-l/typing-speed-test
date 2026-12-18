@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Typing Speed Test</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="js/script.js" defer></script>
+</head>
+
+<body>
+
+    <header>
+        <h1>Typing Speed Test</h1>
+        <p>Test your typing speed and accuracy!</p>
+    </header>
+
+    <main>
+
+        <!-- Test duration -->
+        <section class="settings">
+            <h2>Select Test Duration</h2>
+
+            <button class="time-btn" data-time="15">15 Seconds</button>
+            <button class="time-btn" data-time="30">30 Seconds</button>
+            <button class="time-btn" data-time="60">60 Seconds</button>
+        </section>
+
+        <!-- Timer -->
+        <section class="timer-section">
+            <h2>Time Remaining</h2>
+            <p id="timer">30</p>
+        </section>
+
+        <!-- Typing passage -->
+        <section class="typing-section">
+            <h2>Type the following passage:</h2>
+
+            <div id="passage" class="passage">
+                The quick brown fox jumps over the lazy dog.
+            </div>
+
+            <textarea
+                id="typing-input"
+                placeholder="Start typing here..."
+                spellcheck="false"
+                autocomplete="off"
+                autocapitalize="off"
+            ></textarea>
+        </section>
+
+        <!-- Restart button -->
+        <section class="controls">
+            <button id="restart-btn">Restart Test</button>
+        </section>
+
+        <!-- Results -->
+        <section id="results" class="results" hidden>
+            <h2>Your Results</h2>
+
+            <p>Words Per Minute: <span id="wpm">0</span></p>
+
+            <p>Accuracy: <span id="accuracy">0%</span></p>
+
+            <p>Incorrect Characters: <span id="errors">0</span></p>
+
+            <h3>Frequently Mistyped Keys</h3>
+            <div id="mistyped-keys"></div>
+        </section>
+
+    </main>
+
+</body>
+
+</html>
