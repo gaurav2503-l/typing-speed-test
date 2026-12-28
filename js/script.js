@@ -9,6 +9,9 @@ const restartButton = document.getElementById("restart-btn");
 const timerElement = document.getElementById("timer");
 
 const durationButtons = document.querySelectorAll(".time-btn");
+const historyList = document.getElementById("history-list");
+
+const clearHistoryButton = document.getElementById("clear-history");
 
 
 // STEP 2: Store original passage
@@ -282,6 +285,9 @@ function finishTest() {
     accuracyElement.innerText = accuracy.toFixed(2) + "%";
 
     errorsElement.innerText = errors;
+    saveResult(wpm, accuracy, errors);
+
+displayHistory();
 
 
     // Find frequently mistyped keys
@@ -336,3 +342,77 @@ function finishTest() {
     resultsElement.hidden = false;
 
 }
+function saveResult(wpm, accuracy, errors) {
+
+    let history = JSON.parse(
+        localStorage.getItem("typingHistory")
+    ) || [];
+
+    const result = {
+
+        wpm: wpm,
+
+        accuracy: accuracy,
+
+        errors: errors,
+
+        duration: selectedDuration,
+
+        passage: originalText,
+
+        date: new Date().toLocaleString()
+
+    };
+
+    history.push(result);
+
+    localStorage.setItem(
+        "typingHistory",
+        JSON.stringify(history)
+    );
+
+}
+function displayHistory() {
+
+    let history = JSON.parse(
+        localStorage.getItem("typingHistory")
+    ) || [];
+
+    historyList.innerHTML = "";
+
+    if (history.length === 0) {
+
+        historyList.innerText = "No previous tests yet.";
+
+        return;
+
+    }
+
+    history.forEach(function(result) {
+
+        const div = document.createElement("div");
+
+        div.classList.add("history-item");
+
+        const p = document.createElement("p");
+
+        p.innerText =
+            "WPM: " + result.wpm +
+            " | Accuracy: " + result.accuracy.toFixed(2) +
+            "% | Errors: " + result.errors +
+            " | Duration: " + result.duration +
+            " seconds | Date: " + result.date;
+
+        div.appendChild(p);
+
+        historyList.appendChild(div);
+
+    });
+
+}clearHistoryButton.addEventListener("click", function() {
+
+    localStorage.removeItem("typingHistory");
+
+    displayHistory();
+
+});displayHistory();
